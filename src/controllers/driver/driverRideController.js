@@ -25,7 +25,7 @@ function validateArrayLengths(arrays) {
     return true; // All array lengths match
 }
 // Initialize Google Maps client with your API key
-const googleMapsClient = new Client({key: '***REMOVED***'});
+const googleMapsClient = new Client({key: process.env.GOOGLE_MAPS_API_KEY});
 
 async function getDistanceAndDuration(origin, destination) {
     try {
@@ -34,7 +34,7 @@ async function getDistanceAndDuration(origin, destination) {
             params: {
                 origins: [origin],
                 destinations: [destination],
-                key: '***REMOVED***',
+                key: process.env.GOOGLE_MAPS_API_KEY,
                 travelMode: 'DRIVING',
             }
         });
